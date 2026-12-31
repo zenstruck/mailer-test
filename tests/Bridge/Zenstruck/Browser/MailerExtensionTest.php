@@ -12,6 +12,7 @@
 namespace Zenstruck\Mailer\Test\Tests\Bridge\Zenstruck\Browser;
 
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Zenstruck\Browser\HtmlBrowser;
 use Zenstruck\Browser\KernelBrowser;
 use Zenstruck\Browser\Test\HasBrowser;
 use Zenstruck\Mailer\Test\Bridge\Zenstruck\Browser\MailerExtension;
@@ -55,7 +56,11 @@ final class MailerExtensionTest extends KernelTestCase
     }
 }
 
-final class CustomBrowser extends KernelBrowser
+if (!\class_exists(HtmlBrowser::class)) {
+    \class_alias(KernelBrowser::class, HtmlBrowser::class);
+}
+
+final class CustomBrowser extends HtmlBrowser
 {
     use MailerExtension;
 }

@@ -262,14 +262,16 @@ can be a little verbose. Alternatively, you can add the methods directly on a
 ```php
 namespace App\Tests;
 
-use Zenstruck\Browser\KernelBrowser;
+use Zenstruck\Browser\HtmlBrowser;
 use Zenstruck\Mailer\Test\Bridge\Zenstruck\Browser\MailerExtension;
 
-class AppBrowser extends KernelBrowser
+class AppBrowser extends HtmlBrowser
 {
     use MailerExtension;
 }
 ```
+
+For `zenstruck/browser` versions before 1.16, extend `KernelBrowser` instead.
 
 Now, within your tests using this custom browser, the following email assertion
 API is available:
